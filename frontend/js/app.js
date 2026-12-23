@@ -1,5 +1,5 @@
 const { protocol, hostname, port } = window.location;
-const localPreview = ["localhost", "127.0.0.1"].includes(hostname) && port && port !== "8000";
+const localPreview = ["localhost", "127.0.0.1"].includes(hostname) && port && !["8000", "8888"].includes(port);
 const API_BASE = protocol === "file:" || localPreview ? "http://127.0.0.1:8000" : "";
 
 const targetButtons = document.querySelectorAll(".target-btn");

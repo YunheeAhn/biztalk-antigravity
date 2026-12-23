@@ -104,9 +104,10 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 ### 배포
 
-- [ ] GitHub 레포지토리에 코드가 올라가 있다
-- [ ] Vercel 에 프론트엔드와 백엔드를 같이 배포한다
-- [ ] Vercel에서 프론트엔드가 정상 접속된다
+- [x] Netlify 배포 설정과 서버 함수를 작성하고 로컬에서 검증했다
+- [ ] GitHub 레포지토리에 최신 배포 코드가 올라가 있다
+- [ ] Netlify에 프론트엔드와 백엔드를 같이 배포한다
+- [ ] Netlify에서 프론트엔드가 정상 접속된다
 - [ ] 배포된 URL에서 실제 변환이 작동한다
 
 ---
@@ -121,7 +122,7 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 | AI 모델    | Upstage Solar-Pro4                 |                          |
 | 환경 변수  | python-dotenv                      | `.env` 파일 관리         |
 | 버전 관리  | Git / GitHub                       |                          |
-| 배포       | Vercel                             | 프론트엔드와 백엔드 배포 |
+| 배포       | Netlify                             | 프론트엔드와 백엔드 배포 |
 
 ### 사전 준비
 
@@ -367,7 +368,7 @@ app.include_router(convert.router, prefix="/api")
 
 ```javascript
 // app.js
-const API_BASE = "http://localhost:8000"; // 배포 시 실제 URL로 변경
+const API_BASE = ""; // Netlify에서는 같은 사이트의 API 사용
 
 async function convertTone() {
   const text = document.getElementById("inputText").value;
@@ -401,12 +402,10 @@ async function convertTone() {
 
 ### [ ] STEP 4. 배포
 
-> 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
-
-1. GitHub에 전체 코드 푸시
-2. Vercel에서 `frontend/` 디렉토리 연결
-3. `app.js`의 `API_BASE`를 실제 백엔드 URL로 수정
-4. 배포 후 실제 URL에서 동작 확인
+- [x] Netlify 설정과 서버 함수 작성 및 로컬 경로 확인
+- [ ] 배포 파일을 포함한 최신 코드를 GitHub에 푸시
+- [ ] Netlify에서 GitHub 저장소의 `main` 브랜치를 연결하고 부록대로 환경 변수 설정 후 배포
+- [ ] 운영 주소에서 홈과 `/health`를 열고 수신 대상 4종의 실제 변환과 복사 확인
 
 ---
 
@@ -496,13 +495,15 @@ uvicorn main:app --reload --port 8000
 # 브라우저에서 http://127.0.0.1:8000/ 접속 (파일 직접 열기 또는 로컬 Live Server도 지원)
 ```
 
-### Vercel 배포 설정
+### Netlify 배포 설정
 
-```json
-{
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
-```
+저장소 루트의 [netlify.toml](netlify.toml)을 사용한다. 기본 디렉터리는 저장소 루트, 빌드 명령은 빈칸, 게시 디렉터리는 `frontend`, 함수 디렉터리는 `netlify/functions`로 둔다. 빌드된 CSS를 포함한다. 정적 폴더만 업로드하면 변환이 작동하지 않는다.
+
+1. Netlify 프로젝트 환경 변수에 `UPSTAGE_API_KEY`를 등록한다. 운영 환경에서 Functions가 읽을 수 있도록 설정하고 값은 저장소나 브라우저 코드에 넣지 않는다. 키 변경 후에는 다시 배포한다.
+2. 배포한 사이트에서 `/health`가 `{"status":"ok"}`를 반환하는지 확인한다. 이 검사는 AI 연결을 검사하지 않는다.
+3. 홈에서 수신 대상별로 변환한다. `POST /api/convert`의 200 응답과 결과를 확인하고 복사한 문장을 붙여넣어 비교한다.
+
+운영 요청은 브라우저 → 같은 사이트의 Netlify Functions → Upstage Solar-Pro4 순으로 처리한다. 로컬 FastAPI와 Swagger UI(`/docs`)는 8000번 포트에서 유지한다. 프로젝트 루트에서 `netlify dev` 실행 후 `http://localhost:8888/`로 미리 볼 수 있다.
 
 ---
 

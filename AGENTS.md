@@ -22,7 +22,7 @@
 | `team` | 팀 내 동료 | 간결하고 실무적인 어조 |
 
 ### 범위 제한 (One Day MVP)
-- **구현 대상**: 텍스트 입력, 수신 대상 4종 선택, AI 말투 변환(`POST /api/convert`), 로딩 상태 표시, 결과 출력, 클립보드 복사, Health Check(`GET /health`), 정적 페이지(`index.html`) 서빙, Swagger UI(`/docs`), GitHub + Vercel 배포.
+- **구현 대상**: 텍스트 입력, 수신 대상 4종 선택, AI 말투 변환(`POST /api/convert`), 로딩 상태 표시, 결과 출력, 클립보드 복사, Health Check(`GET /health`), 정적 페이지(`index.html`) 서빙, Swagger UI(`/docs`), GitHub + Netlify 배포.
 - **제외 대상 (임의 구현 금지)**: 로그인/회원 기능, DB 연동 및 변환 이력 저장, 과도한 디자인 고도화, 복잡한 재시도 로직.
 
 ---
@@ -36,14 +36,14 @@
 | AI 연동 | 최신 `langchain` / `langchain-upstage` | `context7` 등으로 최신 사용법 확인 후 적용 |
 | AI 모델 | Upstage `solar-Pro4` | |
 | 환경 변수 | `python-dotenv` | `.env` 내 `UPSTAGE_API_KEY` |
-| 배포 | GitHub / Vercel | 프론트엔드·백엔드 동시 배포 |
+| 배포 | GitHub / Netlify | 프론트엔드·백엔드 동시 배포 |
 
 ---
 
 ## 3. 프로젝트 구조
 
 ### 현재 루트 구성
-- `frontend/` — HTML, CSS, JavaScript 구현 완료. 기본 접속 주소는 http://127.0.0.1:8000/ 이며 파일 직접 열기와 로컬 미리보기에서는 8000번 포트의 API를 사용합니다.
+- `frontend/` — HTML, CSS, JavaScript 구현 완료. 기본 접속 주소는 http://127.0.0.1:8000/ 이며 파일 직접 열기와 일반 Live Server 미리보기에서는 8000번 포트의 API를 사용합니다.
 - `개요서_업무말투변환기.md`: 서비스 개요 및 실습 흐름
 - `PRD_업무말투변환기.md`: 제품 요구사항 명세서, 완료 체크리스트, API 명세, 구현 순서
 - `AGENTS.md`: 프로젝트 에이전트 지침 (본 문서)
@@ -97,6 +97,12 @@ biztalk_antigravity/
   ```
 
 ---
+
+### Netlify 운영 환경
+
+- 루트의 `netlify.toml`로 `frontend/`와 `netlify/functions/`를 함께 배포한다. 빌드된 CSS를 사용한다.
+- `convert.mjs`는 서버 환경 변수 `UPSTAGE_API_KEY`로 Upstage Chat API를 호출하고 `health.mjs`는 상태를 반환한다.
+- 로컬 FastAPI(8000)와 운영 함수의 입력 검증, 응답 필드와 대상별 어조를 함께 유지한다. Swagger UI는 로컬에서 제공한다. Netlify Dev(8888)는 같은 출처의 함수를 호출한다.
 
 ## 5. Antigravity 개발 규칙
 

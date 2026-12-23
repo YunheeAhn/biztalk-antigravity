@@ -105,4 +105,31 @@ Tailwind CSS 적용 전 화면에서 아래 원문을 입력하고, 수신 대�
 
 ## 4. STEP 4. 배포
 
-**미착수** — GitHub에 최신 코드를 푸시하고 Vercel에 프론트엔드와 백엔드를 배포한 뒤 배포 주소에서 접속과 실제 변환을 확인할 예정이다.
+**Netlify 배포 파일 작성 및 로컬 검증 완료 · 운영 배포 대기**
+
+배포 대상을 Vercel에서 Netlify로 변경했다. 운영 환경에서는 브라우저가 같은 사이트의 Netlify Functions를 통해 Upstage Solar-Pro4를 호출한다. 로컬 개발용 FastAPI와 Swagger UI는 그대로 유지했다.
+
+### 4-1. 변경 내역
+
+| 파일 | 작업 내용 |
+| --- | --- |
+| [netlify.toml](../netlify.toml) | 게시 폴더를 `frontend/`, 함수 폴더를 `netlify/functions/`로 지정했다. 기존에 빌드한 Tailwind CSS를 그대로 제공한다. |
+| [convert.mjs](../netlify/functions/convert.mjs) | `POST /api/convert`에서 원문과 수신 대상을 검증하고 대상별 말투로 변환한다. 기존 화면과 호환되도록 원문, 수신 대상, 변환 결과를 반환한다. |
+| [health.mjs](../netlify/functions/health.mjs) | `GET /health`로 함수의 응답 상태를 확인한다. AI 서비스는 호출하지 않는다. |
+| [app.js](../frontend/js/app.js) | Netlify Dev(8888)에서 같은 출처의 함수를 호출하도록 수정하고 로컬 FastAPI(8000) 연결을 유지했다. |
+| PRD 및 AGENTS.md | Netlify 배포 절차와 로컬·운영 환경의 차이를 반영했다. |
+
+### 4-2. 로컬 검증 결과
+
+| 검증 방식 | 확인 항목 | 결과 |
+| --- | --- | --- |
+| Netlify CLI 오프라인 실행 | 홈, CSS, JavaScript 및 `GET /health` | 모두 HTTP 200 |
+| Netlify CLI 오프라인 실행 | `GET /api/convert` 및 빈 객체를 보낸 POST 요청 | 각각 HTTP 405, 422 |
+| 함수 단위 검사 | 수신 대상 4종의 프롬프트 구분과 응답 필드 | 모의 AI 응답으로 통과 |
+| 함수 단위 검사 | 공백 원문, 잘못된 수신 대상, 서버 설정 누락, 외부 API 오류 | 입력 오류 422, 서버 오류 500 확인 |
+
+### 4-3. 남은 작업
+
+- [ ] 배포 파일을 커밋하고 GitHub에 푸시한다.
+- [ ] [PRD의 배포 설정](../PRD_업무말투변환기.md#netlify-배포-설정)에 따라 Netlify에 저장소를 연결하고 운영 설정을 완료한 뒤 배포한다.
+- [ ] 운영 주소에서 홈과 상태 확인 경로에 접속하고 수신 대상 4종의 실제 AI 변환과 클립보드 복사를 검증한다.

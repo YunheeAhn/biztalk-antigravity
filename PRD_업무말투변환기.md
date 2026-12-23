@@ -115,7 +115,7 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 | 영역       | 기술                               | 비고                     |
 | ---------- | ---------------------------------- | ------------------------ |
-| 프론트엔드 | HTML5 / CSS3 / JavaScript (ES6+)   | 프레임워크 없음          |
+| 프론트엔드 | HTML5 / Tailwind CSS 4.3.5 / JavaScript (ES6+)   | Vanilla JS          |
 | 백엔드     | Python 3.11+ / FastAPI / Uvicorn   |                          |
 | AI 연동    | 최신 langchain / langchain-upstage |                          |
 | AI 모델    | Upstage Solar-Pro4                 |                          |
@@ -219,7 +219,8 @@ biztalk_antigravity/
 ├── frontend/
 │   ├── index.html
 │   ├── css/
-│   │   └── style.css
+│   │   ├── input.css              # Tailwind 원본
+│   │   └── style.css              # 빌드 결과
 │   └── js/
 │       └── app.js
 ├── .env                    # API 키 (git 제외)
@@ -358,7 +359,7 @@ app.include_router(convert.router, prefix="/api")
 **구현 순서**
 
 1. `index.html` — HTML 구조 설계(화면 레이아웃 작성)
-2. `style.css` — CSS 스타일링(기본 스타일 적용)
+2. `input.css`와 HTML의 Tailwind 클래스를 `style.css`로 빌드한다. 768px 이상에서 원문과 결과를 좌우로, 그보다 좁으면 위아래로 배치한다. 640px 미만에서는 수신 대상 버튼을 2열로 표시한다.
 3. `app.js` — JavaScript 기능 구현(버튼 이벤트 + API 호출 + 결과 출력)
 4. 브라우저 테스트 — Chrome 390px·1264px에서 수신 대상 4종, 공백 입력, 로딩, 결과 출력, 복사, 서버 오류 처리 확인 (API와 클립보드는 모의 동작)
 

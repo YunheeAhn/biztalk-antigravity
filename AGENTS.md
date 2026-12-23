@@ -31,7 +31,7 @@
 
 | 영역 | 기술 | 비고 |
 | --- | --- | --- |
-| 프론트엔드 | HTML5 / CSS3 / JavaScript (ES6+) | 프레임워크 미사용 (Vanilla) |
+| 프론트엔드 | HTML5 / Tailwind CSS 4.3.5 / JavaScript (ES6+) | Vanilla JS |
 | 백엔드 | Python 3.11+ / FastAPI / Uvicorn | |
 | AI 연동 | 최신 `langchain` / `langchain-upstage` | `context7` 등으로 최신 사용법 확인 후 적용 |
 | AI 모델 | Upstage `solar-Pro4` | |
@@ -70,7 +70,8 @@ biztalk_antigravity/
 ├── frontend/
 │   ├── index.html
 │   ├── css/
-│   │   └── style.css
+│   │   ├── input.css              # Tailwind 원본
+│   │   └── style.css              # 빌드 결과
 │   └── js/
 │       └── app.js
 ├── .env                        # UPSTAGE_API_KEY (Git 제외)
@@ -112,6 +113,15 @@ biztalk_antigravity/
 - `backend/requirements.txt` 작성 시 `context7` 등으로 최신 버전을 확인하여 명시합니다.
 - 패키지는 반드시 프로젝트 루트의 `.venv` 가상환경에 설치 및 실행합니다 (전역 `pip install` 지양).
 - `.gitignore`에 `.env`, `__pycache__/`, `*.pyc`, `.venv/`, `.DS_Store`, `node_modules/` 등이 누락되지 않도록 유지합니다.
+
+### Tailwind CSS 빌드
+
+정적 페이지는 빌드된 `frontend/css/style.css`를 사용한다. HTML 클래스나 `frontend/css/input.css`를 변경하면 프로젝트 루트에서 다음 명령으로 다시 빌드하고 결과도 함께 반영한다.
+
+```powershell
+npm.cmd install --prefix .venv --no-save tailwindcss@4.3.5 @tailwindcss/cli@4.3.5 @playwright/mcp
+.venv/node_modules/.bin/tailwindcss.cmd -i frontend/css/input.css -o frontend/css/style.css --minify
+```
 
 ### 5-3. 보안 및 금지 사항 (Security & Restrictions)
 - **API 키 보호**: `.env` 파일의 내용을 읽거나 출력·수정·커밋하지 않으며, `UPSTAGE_API_KEY` 등이 코드에 노출되지 않도록 주의합니다.

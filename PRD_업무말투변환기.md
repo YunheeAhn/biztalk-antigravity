@@ -1,6 +1,6 @@
 # 업무 말투 변환기 — PRD
 
-> **실습 형태**: One Day 프로젝트 
+> **실습 형태**: One Day 프로젝트
 > **문서 목적**: 구현의 완료 기준과 명세를 담은 실행 문서
 
 ---
@@ -95,12 +95,12 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 ### 프론트엔드
 
-- [ ] 텍스트 입력창이 있다
-- [ ] 수신 대상 선택 버튼이 있다 (4종)
-- [ ] [변환하기] 버튼 클릭 시 API를 호출한다
-- [ ] 처리 중 로딩 표시가 나타난다
-- [ ] 변환 결과가 화면에 출력된다
-- [ ] [복사하기] 버튼이 작동한다
+- [x] 텍스트 입력창이 있다
+- [x] 수신 대상 선택 버튼이 있다 (4종)
+- [x] [변환하기] 버튼 클릭 시 API를 호출한다
+- [x] 처리 중 로딩 표시가 나타난다
+- [x] 변환 결과가 화면에 출력된다
+- [x] [복사하기] 버튼이 작동한다
 
 ### 배포
 
@@ -113,15 +113,15 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 ## 3. 기술 스택
 
-| 영역 | 기술 | 비고 |
-|------|------|------|
-| 프론트엔드 | HTML5 / CSS3 / JavaScript (ES6+) | 프레임워크 없음 |
-| 백엔드 | Python 3.11+ / FastAPI / Uvicorn | |
-| AI 연동 | 최신 langchain / langchain-upstage | |
-| AI 모델 | Upstage Solar-Pro4 | |
-| 환경 변수 | python-dotenv | `.env` 파일 관리 |
-| 버전 관리 | Git / GitHub | |
-| 배포 | Vercel | 프론트엔드와 백엔드 배포 |
+| 영역       | 기술                               | 비고                     |
+| ---------- | ---------------------------------- | ------------------------ |
+| 프론트엔드 | HTML5 / CSS3 / JavaScript (ES6+)   | 프레임워크 없음          |
+| 백엔드     | Python 3.11+ / FastAPI / Uvicorn   |                          |
+| AI 연동    | 최신 langchain / langchain-upstage |                          |
+| AI 모델    | Upstage Solar-Pro4                 |                          |
+| 환경 변수  | python-dotenv                      | `.env` 파일 관리         |
+| 버전 관리  | Git / GitHub                       |                          |
+| 배포       | Vercel                             | 프론트엔드와 백엔드 배포 |
 
 ### 사전 준비
 
@@ -151,34 +151,34 @@ UPSTAGE_API_KEY=your_api_key_here
 
 ### 필수 기능 (오늘 구현)
 
-| ID | 기능 | 설명 |
-|----|------|------|
-| F-01 | 텍스트 입력 | 사용자가 변환할 원문을 자유롭게 입력 |
+| ID   | 기능           | 설명                                         |
+| ---- | -------------- | -------------------------------------------- |
+| F-01 | 텍스트 입력    | 사용자가 변환할 원문을 자유롭게 입력         |
 | F-02 | 수신 대상 선택 | 상사 / 타팀 동료 / 고객 / 팀 내 동료 중 선택 |
-| F-03 | 말투 변환 처리 | FastAPI → LangChain → Solar-Pro4 호출 |
-| F-04 | 결과 출력 | 변환된 텍스트를 화면에 표시 |
-| F-05 | 로딩 표시 | API 호출 중 처리 중 상태 표시 |
-| F-06 | 결과 복사 | 변환 결과를 클립보드에 복사 |
+| F-03 | 말투 변환 처리 | FastAPI → LangChain → Solar-Pro4 호출        |
+| F-04 | 결과 출력      | 변환된 텍스트를 화면에 표시                  |
+| F-05 | 로딩 표시      | API 호출 중 처리 중 상태 표시                |
+| F-06 | 결과 복사      | 변환 결과를 클립보드에 복사                  |
 
 ### 제외 기능 (오늘 구현하지 않음)
 
-| 기능 | 제외 이유 |
-|------|-----------|
+| 기능               | 제외 이유         |
+| ------------------ | ----------------- |
 | 로그인 / 회원 기능 | One Day 범위 초과 |
-| 변환 이력 저장 | DB 구성 필요 |
-| 디자인 고도화 | 핵심 기능 우선 |
-| 에러 재시도 로직 | 복잡도 증가 |
+| 변환 이력 저장     | DB 구성 필요      |
+| 디자인 고도화      | 핵심 기능 우선    |
+| 에러 재시도 로직   | 복잡도 증가       |
 
 ---
 
 ## 5. 수신 대상별 프롬프트 전략
 
-| 대상 코드 | 대상 | 시스템 프롬프트 방향 |
-|-----------|------|---------------------|
-| `boss` | 상사 / 임원 | 격식 있는 경어체, 공손하고 간결하게 |
-| `colleague` | 타팀 동료 | 정중하되 협조적인 업무 어조 |
-| `client` | 고객 / 외부 | 친절하고 신뢰감을 주는 서비스 어조 |
-| `team` | 팀 내 동료 | 간결하고 실무적인 어조 |
+| 대상 코드   | 대상        | 시스템 프롬프트 방향                |
+| ----------- | ----------- | ----------------------------------- |
+| `boss`      | 상사 / 임원 | 격식 있는 경어체, 공손하고 간결하게 |
+| `colleague` | 타팀 동료   | 정중하되 협조적인 업무 어조         |
+| `client`    | 고객 / 외부 | 친절하고 신뢰감을 주는 서비스 어조  |
+| `team`      | 팀 내 동료  | 간결하고 실무적인 어조              |
 
 ### 프롬프트 템플릿 예시
 
@@ -247,10 +247,10 @@ Content-Type: application/json
 }
 ```
 
-| 필드 | 타입 | 필수 | 허용값 |
-|------|------|------|--------|
-| `text` | string | ✅ | 1자 이상 |
-| `target_audience` | string | ✅ | `boss` / `colleague` / `client` / `team` |
+| 필드              | 타입   | 필수 | 허용값                                   |
+| ----------------- | ------ | ---- | ---------------------------------------- |
+| `text`            | string | ✅   | 1자 이상                                 |
+| `target_audience` | string | ✅   | `boss` / `colleague` / `client` / `team` |
 
 #### 응답 — 성공 200 OK
 
@@ -301,17 +301,18 @@ FastAPI는 Swagger UI를 기본 제공하므로 서버가 기동 중인 상태�
 
 ---
 
-### [x] STEP 2. 백엔드 구현 
+### [x] STEP 2. 백엔드 구현
 
 > 원칙 2 적용: 구현 전 Solar-Pro4 연동 방식을 먼저 확인하세요.
-* Upstage 공식 문서를 반드시 먼저 확인하세요 [Upstage Console](https://console.upstage.ai/)
+
+- Upstage 공식 문서를 반드시 먼저 확인하세요 [Upstage Console](https://console.upstage.ai/)
 
 **구현 순서**
 
 1. `schemas.py` — 데이터 모델 정의(요청/응답 데이터 모델 정의)
 2. `templates.py` — 프롬프트 템플릿 작성(수신 대상별 프롬프트 템플릿 작성)
 3. `tone_converter.py` — 핵심 변환 로직 구현(LangChain + Solar-Pro4 연동)
-    * model="solar-Pro4"
+   - model="solar-Pro4"
 4. `convert.py` — API 라우터 구현
 5. `main.py` — 메인 앱 설정(FastAPI 앱 + CORS 설정)
 6. 로컬 서버 실행 및 테스트 (`uvicorn main:app --reload`)
@@ -352,14 +353,14 @@ app.include_router(convert.router, prefix="/api")
 
 ---
 
-### [ ] STEP 3. 프론트엔드 구현
+### [x] STEP 3. 프론트엔드 구현
 
 **구현 순서**
 
 1. `index.html` — HTML 구조 설계(화면 레이아웃 작성)
 2. `style.css` — CSS 스타일링(기본 스타일 적용)
 3. `app.js` — JavaScript 기능 구현(버튼 이벤트 + API 호출 + 결과 출력)
-4. 브라우저 테스트
+4. 브라우저 테스트 — Chrome 390px·1264px에서 수신 대상 4종, 공백 입력, 로딩, 결과 출력, 복사, 서버 오류 처리 확인 (API와 클립보드는 모의 동작)
 
 **핵심 JS 구조 참고**
 
@@ -368,31 +369,30 @@ app.include_router(convert.router, prefix="/api")
 const API_BASE = "http://localhost:8000"; // 배포 시 실제 URL로 변경
 
 async function convertTone() {
-    const text = document.getElementById("inputText").value;
-    const target = document.querySelector(".target-btn.active")?.dataset.target;
+  const text = document.getElementById("inputText").value;
+  const target = document.querySelector(".target-btn.active")?.dataset.target;
 
-    if (!text || !target) {
-        alert("내용을 입력하고 수신 대상을 선택해주세요.");
-        return;
-    }
+  if (!text || !target) {
+    alert("내용을 입력하고 수신 대상을 선택해주세요.");
+    return;
+  }
 
-    setLoading(true);
+  setLoading(true);
 
-    try {
-        const response = await fetch(`${API_BASE}/api/convert`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text, target_audience: target }),
-        });
+  try {
+    const response = await fetch(`${API_BASE}/api/convert`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, target_audience: target }),
+    });
 
-        const data = await response.json();
-        document.getElementById("outputText").value = data.converted_text;
-
-    } catch (error) {
-        alert("변환 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
-    } finally {
-        setLoading(false);
-    }
+    const data = await response.json();
+    document.getElementById("outputText").value = data.converted_text;
+  } catch (error) {
+    alert("변환 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+  } finally {
+    setLoading(false);
+  }
 }
 ```
 
@@ -492,16 +492,14 @@ cd backend
 uvicorn main:app --reload --port 8000
 
 # 프론트엔드 확인
-# frontend/index.html을 브라우저에서 직접 열거나 VS Code Live Server 사용
+# 브라우저에서 http://127.0.0.1:8000/ 접속 (파일 직접 열기 또는 로컬 Live Server도 지원)
 ```
 
 ### Vercel 배포 설정
 
 ```json
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
 ```
 
